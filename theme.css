@@ -1,6 +1,9 @@
 /* Materia, a theme for PocketOrganizer. Made from materia-ui by Bruce Blay (MIT), see README.md.
  *
- * So far only colours and fonts. The parts follow once PocketOrganizer has settled their names. */
+ * In order: fonts, colours, text, windows, the hand, menus, lists, buttons, fields, orbs.
+ * It only uses the names in the guide to themes of PocketOrganizer, and plain HTML inside them. */
+
+/* ---------- Fonts ---------- */
 
 /* Its dots are sharp at 16px and at multiples of it. Scaled like this, text that the app sets at
    14px comes out at exactly 16px, so nothing in the layout has to change. */
@@ -10,20 +13,17 @@
   size-adjust: 114.2857%;
   font-display: block;
 }
+
+/* For fields on a phone, which the app sets at 16px, because phones zoom in on anything smaller. */
 @font-face {
-  font-family: "Silkscreen";
-  src: url("fonts/silkscreen-700.woff2") format("woff2");
-  font-weight: 700;
-  font-display: block;
-}
-@font-face {
-  font-family: "Press Start 2P";
-  src: url("fonts/press-start-2p-400.woff2") format("woff2");
+  font-family: "Reactor7 Fields";
+  src: url("fonts/Reactor7.woff") format("woff");
   font-display: block;
 }
 
-/* Twice, to win from the app's own colours whichever of the two is loaded first. */
-:root:root {
+/* ---------- Colours ---------- */
+
+:root {
   color-scheme: dark;
 
   /* The four corners of a window, from top left to bottom right. */
@@ -43,44 +43,68 @@
   --edge:
     inset 0 0 0 1px #989aa8, inset 0 0 0 2px #44466c, inset 0 0 0 3px #181a48, 0 0 0 1px #7e808a, 0 0 0 2px #101016;
 
-  --hand: url("pictures/hand.png");
+  /* Fields are cut into a window, which is calmer than one window in another. */
+  --cut: inset 1px 1px 0 rgb(0 0 0 / 0.6);
 
-  /* The names that PocketOrganizer uses. */
+  --label: #38c8e8;
+  --hand: url("pictures/hand.png");
+  --socket: url("pictures/slot-single.png");
+  --orb: url("pictures/orb-magic.png");
+
+  /* The names that PocketOrganizer uses. Surfaces follow from the window, whichever colour it has. */
   --background: #000000;
   --foreground: #f0f0f4;
-  --card: #00003c;
-  --popover: #000050;
-  --primary: #38c8e8;
+  --card: color-mix(in srgb, var(--window-3) 60%, var(--window-4));
+  --popover: var(--window-3);
+  --primary: var(--label);
   --primary-foreground: #000000;
   --link: #7cf4ff;
-  --secondary: #1c1e58;
-  --muted: #14164a;
-  --muted-foreground: #a4a8c8;
-  --accent: #26298a;
-  --destructive: #ff6b6b;
+  --ring: #7cf4ff;
+  --secondary: color-mix(in srgb, #ffffff 12%, var(--window-3));
+  --muted: color-mix(in srgb, #ffffff 9%, var(--window-3));
+  --muted-foreground: #b0b4d0;
+  --accent: color-mix(in srgb, #ffffff 16%, var(--window-3));
+  --destructive: #ff8080;
+  --added: #5ce46c;
   --border: #44466c;
   --input: #7e808a;
-  --radius: 6px;
+  --radius: 4px;
+  --body-font: "Reactor7", ui-sans-serif, system-ui, sans-serif;
+  --heading-font: var(--body-font);
 }
 
-/* Other window colours, as in the game's settings. */
+/* Other window colours, as in the game's settings. Nothing sets data-window yet. Where a window is
+   lighter than the blue one, quiet words have to be lighter too. */
 :root[data-window="mako"] {
   --window-1: #007458;
   --window-2: #005442;
   --window-3: #003428;
   --window-4: #001812;
+  --foreground: #ffffff;
+  --label: #a8f8ff;
+  --link: #c8fcff;
+  --ring: #c8fcff;
+  --muted-foreground: #dcece6;
+  --destructive: #ffe0e0;
+  --added: #b4ffbe;
 }
 :root[data-window="crimson"] {
   --window-1: #941628;
   --window-2: #6e1020;
   --window-3: #440814;
   --window-4: #20040a;
+  --label: #7cdcf4;
+  --muted-foreground: #dcc4cc;
+  --destructive: #ffb8b8;
 }
 :root[data-window="amethyst"] {
   --window-1: #5c1c94;
   --window-2: #421270;
   --window-3: #280a48;
   --window-4: #120424;
+  --label: #58d4f0;
+  --muted-foreground: #c8bcdc;
+  --destructive: #ffa0a0;
 }
 :root[data-window="midnight"] {
   --window-1: #242636;
@@ -93,16 +117,356 @@
   --window-2: #684a0c;
   --window-3: #402c06;
   --window-4: #1e1402;
+  --foreground: #ffffff;
+  --label: #c0faff;
+  --link: #d8fcff;
+  --ring: #d8fcff;
+  --muted-foreground: #f8ecd4;
+  --destructive: #ffe8e8;
+  --added: #c8ffd0;
 }
 
-body,
-h1,
-h2,
-h3 {
-  font-family: "Reactor7", ui-sans-serif, system-ui, sans-serif;
+/* ---------- Text ---------- */
+
+body {
+  /* Dots can't be made bolder, only smeared. */
+  font-synthesis-weight: none;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+/* Twice 16px, so that it is as sharp as the rest. */
+[data-slot="page-title"] {
+  font-size: 28px;
+  letter-spacing: 0;
+  text-shadow: 2px 2px 0 #000000;
 }
 
 /* Long texts stay in an ordinary font, because dots are tiring to read. */
-.formatted {
-  font-family: ui-sans-serif, system-ui, sans-serif;
+[data-slot="text"],
+[data-slot="textarea"] {
+  --heading-font: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--heading-font);
+  font-synthesis-weight: auto;
+  text-shadow: none;
+}
+
+[data-slot="field-label"],
+[data-slot="dialog-title"],
+[data-slot="dropdown-menu-label"],
+[data-slot="table"] thead,
+[data-slot="panel"] h2 {
+  color: var(--label);
+}
+[data-slot="dialog-title"],
+[data-slot="panel"] h2 {
+  font-size: 14px;
+}
+
+/* ---------- Windows ---------- */
+
+[data-slot="side-menu"],
+[data-slot="panel"],
+[data-slot="dialog-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="popover"] {
+  border: 2px solid var(--silver);
+  border-radius: 6px;
+  background: var(--window);
+  box-shadow: var(--edge);
+}
+[data-slot="dialog-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="popover"],
+[data-slot="panel"][data-kind="bar"] {
+  box-shadow: var(--edge), 0 6px 20px 4px rgb(0 0 0 / 0.75);
+}
+
+/* The quiet kind, for what is inside something else already, and for boxes of which there are many. */
+[data-slot="panel"]:is([data-kind="row"], [data-kind="empty"]),
+li[data-slot="panel"],
+:is([data-slot="panel"], [data-slot="field"], [data-slot="dialog-content"]) [data-slot="panel"] {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  box-shadow: none;
+}
+[data-slot="panel"][data-kind="empty"] {
+  border-style: dashed;
+}
+[data-slot="panel"][data-invalid] {
+  border-color: var(--destructive);
+}
+
+[data-slot="top-bar"] {
+  border-bottom: 2px solid var(--silver);
+  background: linear-gradient(var(--window-1), var(--window-3));
+  box-shadow: 0 1px 0 #7e808a, inset 0 -1px 0 #989aa8, inset 0 -2px 0 #44466c;
+}
+
+/* The sign-in page and the like have no panel, so their form is the window. */
+[data-slot="entrance"] form {
+  border: 2px solid var(--silver);
+  border-radius: 6px;
+  background: var(--window);
+  box-shadow: var(--edge);
+  padding: 20px;
+}
+
+/* Its own background would cover the edge of the window. Below a form it has to, because the form
+   scrolls behind it. */
+[data-slot="dialog-footer"]:not(form > *) {
+  border-top-color: var(--border);
+  background: none;
+}
+
+/* ---------- The hand ---------- */
+
+/* It points at what is chosen or has the focus. Where it can appear there is always room for it,
+   so that nothing moves and it never lies on words. */
+[data-slot="menu-item"]::before,
+:is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-checkbox-item"])::before,
+[data-slot="option"]::before,
+[data-slot="table"] td:first-child a::before,
+[data-widget] li a::before,
+[data-button]:is([data-button="default"], [data-button="outline"], [data-button="destructive"])::before {
+  position: absolute;
+  top: calc(50% - 11px);
+  z-index: 1;
+  width: 35px;
+  height: 22px;
+  background: var(--hand);
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 rgb(0 0 0 / 0.8));
+  pointer-events: none;
+  /* It points the other way where people read from the right. */
+  scale: var(--towards, 1) 1;
+}
+
+@keyframes point {
+  50% {
+    translate: -3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot]:focus-visible::before,
+  [data-slot="table"] a:focus-visible::before,
+  [data-widget] a:focus-visible::before {
+    animation: point 0.8s steps(2, end) infinite;
+  }
+}
+
+[dir="rtl"] {
+  --towards: -1;
+}
+
+/* ---------- Menus ---------- */
+
+[data-slot="menu-item"] {
+  position: relative;
+  padding-inline-start: 30px;
+}
+[data-slot="menu-item"]::before {
+  inset-inline-start: -8px;
+}
+[data-slot="menu-item"]:is([aria-current="page"], :focus-visible)::before {
+  content: "";
+}
+
+:is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-checkbox-item"]),
+[data-slot="option"] {
+  position: relative;
+  padding-inline-start: 40px;
+  border-radius: 2px;
+}
+:is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-checkbox-item"]):focus::before,
+[data-slot="option"]:is([data-highlighted], [aria-selected="true"])::before {
+  inset-inline-start: 1px;
+  content: "";
+}
+[data-slot="dropdown-menu-content"] {
+  min-width: 13rem;
+}
+
+/* ---------- Lists ---------- */
+
+/* Room for the hand in front of the first column. */
+[data-slot="table"] td:first-child {
+  padding-inline-start: 42px;
+}
+[data-slot="table"] thead th:first-child {
+  padding-inline-start: 26px;
+}
+/* On a phone each entry is a block, so the room is in front of all of it. */
+@media (width < 40rem) {
+  [data-slot="table"] tr:has(> td) {
+    padding-inline-start: 42px;
+  }
+  [data-slot="table"] td:first-child {
+    padding-inline-start: 0;
+  }
+}
+[data-slot="table"] td:first-child a::before {
+  inset-inline-start: 5px;
+}
+[data-slot="table"] tr:is(:hover, :focus-within) td:first-child a::before,
+[data-widget] li:is(:hover, :focus-within) a::before {
+  content: "";
+}
+[data-widget] li,
+[data-widget] > a {
+  padding-inline-start: 42px;
+}
+[data-widget] li a::before {
+  inset-inline-start: 5px;
+}
+/* On a phone, names are worth more than the hand where the line already begins with an orb. */
+@media (width < 40rem) {
+  [data-widget="recent"] li {
+    padding-inline-start: 16px;
+  }
+  [data-widget="recent"] li a::before {
+    display: none;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+[data-button] {
+  border-radius: 4px;
+  font-size: 14px;
+  text-shadow: 1px 1px 0 #000000;
+}
+[data-button]:is([data-button="default"], [data-button="outline"], [data-button="destructive"]) {
+  position: relative;
+  padding-inline: 24px;
+}
+[data-button]:is([data-button="default"], [data-button="outline"], [data-button="destructive"])::before {
+  inset-inline-start: -13px;
+}
+[data-button]:is([data-button="default"], [data-button="outline"], [data-button="destructive"]):is(:hover, :focus-visible)::before {
+  content: "";
+}
+
+/* The main one is a window of its own. */
+[data-button="default"],
+[data-button="destructive"] {
+  border: 2px solid var(--silver);
+  background: var(--window);
+  background-clip: border-box;
+  box-shadow: inset 0 0 0 1px #989aa8, inset 0 0 0 2px #44466c, 0 0 0 1px #7e808a;
+  color: var(--foreground);
+}
+[data-button="destructive"] {
+  background: linear-gradient(135deg, #941628, #20040a);
+  color: #ffd0d0;
+}
+[data-button="outline"] {
+  border-color: var(--input);
+  background: var(--card);
+}
+[data-button]:is([data-button="default"], [data-button="destructive"], [data-button="outline"]):hover {
+  filter: brightness(1.2);
+}
+
+/* One way to show the focus, everywhere. */
+:is(a, button, summary, input, select, textarea, [data-slot="switch"], [data-slot="radio-group-item"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+/* Fields stand close together, so theirs lies on their own edge. */
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select"]):focus-visible,
+[data-slot="tags"]:has(input:focus),
+[data-slot="editor"]:has([contenteditable="true"]:focus) {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+[data-slot="tags"] input:focus-visible {
+  outline: none;
+}
+
+/* ---------- Fields ---------- */
+
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="select"],
+[data-slot="tags"],
+[data-slot="editor"] {
+  border-radius: 3px;
+  background-color: var(--card);
+  box-shadow: var(--cut);
+}
+
+@media (width < 48rem) {
+  [data-slot="input"],
+  [data-slot="select"],
+  [data-slot="tags"] input {
+    font-family: "Reactor7 Fields", var(--body-font);
+  }
+}
+
+[data-slot="chip"] {
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+/* ---------- Orbs ---------- */
+
+/* Two sockets that are joined, with an orb that goes from one to the other. */
+[data-slot="switch"] {
+  width: 44px;
+  height: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: url("pictures/slot-linked.png");
+  image-rendering: pixelated;
+}
+[data-slot="switch-thumb"] {
+  width: 14px;
+  height: 14px;
+  margin-inline-start: 3px;
+  background: var(--orb);
+  filter: grayscale(1) brightness(0.8);
+}
+[data-slot="switch-thumb"][data-checked] {
+  filter: none;
+  translate: 24px;
+}
+[dir="rtl"] [data-slot="switch-thumb"][data-checked] {
+  translate: -24px;
+}
+
+/* Types are orbs too, each in its own colour. */
+[data-slot="type-icon"] {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 26%,
+    color-mix(in oklab, var(--tone), var(--tone-soft)),
+    var(--tone-soft) 45%,
+    color-mix(in oklab, var(--tone-soft), #000000 60%)
+  );
+  box-shadow: 0 0 0 1px #989aa8, 0 0 0 2px #101016;
+}
+
+/* A socket that is empty until something is chosen. */
+[data-slot="radio-group-item"],
+input[type="checkbox"]:not([aria-hidden]) {
+  appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--socket) center no-repeat;
+  image-rendering: pixelated;
+}
+/* Yellow where only one can be chosen, green for on and off. */
+[data-slot="radio-group-item"][data-checked] {
+  background: url("pictures/orb-command.png") center no-repeat, var(--socket) center no-repeat;
+}
+input[type="checkbox"]:not([aria-hidden]):checked {
+  background: var(--orb) center no-repeat, var(--socket) center no-repeat;
+}
+/* The dot that it otherwise has. */
+[data-slot="radio-group-item"] * {
+  background: none;
 }
