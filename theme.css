@@ -1,0 +1,108 @@
+/* Materia, a theme for PocketOrganizer. Made from materia-ui by Bruce Blay (MIT), see README.md.
+ *
+ * So far only colours and fonts. The parts follow once PocketOrganizer has settled their names. */
+
+/* Its dots are sharp at 16px and at multiples of it. Scaled like this, text that the app sets at
+   14px comes out at exactly 16px, so nothing in the layout has to change. */
+@font-face {
+  font-family: "Reactor7";
+  src: url("fonts/Reactor7.woff") format("woff");
+  size-adjust: 114.2857%;
+  font-display: block;
+}
+@font-face {
+  font-family: "Silkscreen";
+  src: url("fonts/silkscreen-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("fonts/press-start-2p-400.woff2") format("woff2");
+  font-display: block;
+}
+
+/* Twice, to win from the app's own colours whichever of the two is loaded first. */
+:root:root {
+  color-scheme: dark;
+
+  /* The four corners of a window, from top left to bottom right. */
+  --window-1: #0000b0;
+  --window-2: #000080;
+  --window-3: #000050;
+  --window-4: #000020;
+  --window:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--window-1), transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--window-2), transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--window-3), transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--window-4), transparent 74%),
+    linear-gradient(135deg, var(--window-1), var(--window-4));
+
+  /* Its silver edge, for a box that has a border of 2px in --silver. */
+  --silver: #eceef2;
+  --edge:
+    inset 0 0 0 1px #989aa8, inset 0 0 0 2px #44466c, inset 0 0 0 3px #181a48, 0 0 0 1px #7e808a, 0 0 0 2px #101016;
+
+  --hand: url("pictures/hand.png");
+
+  /* The names that PocketOrganizer uses. */
+  --background: #000000;
+  --foreground: #f0f0f4;
+  --card: #00003c;
+  --popover: #000050;
+  --primary: #38c8e8;
+  --primary-foreground: #000000;
+  --link: #7cf4ff;
+  --secondary: #1c1e58;
+  --muted: #14164a;
+  --muted-foreground: #a4a8c8;
+  --accent: #26298a;
+  --destructive: #ff6b6b;
+  --border: #44466c;
+  --input: #7e808a;
+  --radius: 6px;
+}
+
+/* Other window colours, as in the game's settings. */
+:root[data-window="mako"] {
+  --window-1: #007458;
+  --window-2: #005442;
+  --window-3: #003428;
+  --window-4: #001812;
+}
+:root[data-window="crimson"] {
+  --window-1: #941628;
+  --window-2: #6e1020;
+  --window-3: #440814;
+  --window-4: #20040a;
+}
+:root[data-window="amethyst"] {
+  --window-1: #5c1c94;
+  --window-2: #421270;
+  --window-3: #280a48;
+  --window-4: #120424;
+}
+:root[data-window="midnight"] {
+  --window-1: #242636;
+  --window-2: #181a26;
+  --window-3: #10121c;
+  --window-4: #06070c;
+}
+:root[data-window="gold"] {
+  --window-1: #8a6410;
+  --window-2: #684a0c;
+  --window-3: #402c06;
+  --window-4: #1e1402;
+}
+
+body,
+h1,
+h2,
+h3 {
+  font-family: "Reactor7", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Long texts stay in an ordinary font, because dots are tiring to read. */
+.formatted {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}

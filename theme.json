@@ -1,0 +1,14 @@
+{
+  "name": "Materia",
+  "look": "dark",
+  "stylesheet": "theme.css",
+  "sounds": {
+    "move": "sounds/cursor.mp3",
+    "choose": "sounds/confirm.mp3",
+    "open": "sounds/modal-open.mp3",
+    "close": "sounds/cancel.mp3",
+    "on": "sounds/toggle-on.mp3",
+    "off": "sounds/toggle-off.mp3",
+    "problem": "sounds/error.mp3"
+  }
+}

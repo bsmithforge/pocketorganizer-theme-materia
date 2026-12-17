@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- The pictures in the README, drawn with the theme itself. Open this file in a browser to see them. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pictures for the README</title>
+    <link rel="stylesheet" href="../theme.css" />
+    <style>
+      /* Sizes are multiples of 14px, so that the dots of the font stay sharp. */
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #000; color: var(--foreground); text-shadow: 2px 2px 0 #000; }
+      img { image-rendering: pixelated; }
+      .window { position: relative; background: var(--window); border: 2px solid var(--silver); border-radius: 8px; box-shadow: var(--edge); }
+      #banner { position: relative; width: 1280px; height: 560px; padding: 40px; display: grid; grid-template-columns: 1fr 372px; grid-template-rows: 1fr 112px; gap: 14px; }
+      .title { padding: 30px 56px 40px; display: flex; flex-direction: column; justify-content: space-between; }
+      h1 { margin: 0; font-size: 140px; font-weight: 400; line-height: 0.8; text-shadow: 6px 6px 0 #000; }
+      .title p { margin: 14px 0 0; font-size: 42px; line-height: 1; color: #7cf4ff; }
+      .orbs { display: flex; gap: 20px; }
+      .orbs span { position: relative; width: 60px; height: 60px; }
+      .orbs img { position: absolute; }
+      .orbs img:first-child { inset: 0; width: 60px; }
+      .orbs img:last-child { inset: 9px; width: 42px; }
+      ul { margin: 0; padding: 34px 0 34px 92px; list-style: none; display: flex; flex-direction: column; justify-content: space-between; font-size: 42px; line-height: 1; }
+      li { position: relative; }
+      li.off { color: #8e92b4; }
+      li img { position: absolute; left: -82px; top: -3px; width: 70px; filter: drop-shadow(3px 4px 0 #000); }
+      .say { grid-column: 1 / -1; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; font-size: 42px; }
+      .say b { font-weight: 400; color: #38c8e8; }
+      #colours { width: 1280px; padding: 14px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+      #colours div { height: 112px; display: grid; place-items: center; font-size: 28px; }
+    </style>
+  </head>
+  <body>
+    <section id="banner">
+      <div class="window title">
+        <div>
+          <h1>Materia</h1>
+          <p>A theme for PocketOrganizer</p>
+        </div>
+        <div class="orbs">
+          <span><img src="../pictures/slot-single.png" alt="" /><img src="../pictures/orb-magic.png" alt="" /></span>
+          <span><img src="../pictures/slot-single.png" alt="" /><img src="../pictures/orb-support.png" alt="" /></span>
+          <span><img src="../pictures/slot-single.png" alt="" /><img src="../pictures/orb-command.png" alt="" /></span>
+          <span><img src="../pictures/slot-single.png" alt="" /><img src="../pictures/orb-independent.png" alt="" /></span>
+          <span><img src="../pictures/slot-single.png" alt="" /><img src="../pictures/orb-summon.png" alt="" /></span>
+        </div>
+      </div>
+      <ul class="window">
+        <li><img src="../pictures/hand.png" alt="" />Entries</li>
+        <li>Views</li>
+        <li>Files</li>
+        <li>Search</li>
+        <li>Members</li>
+        <li class="off">Save</li>
+      </ul>
+      <div class="window say"><span>Everything in its slot.</span><b>Saved</b></div>
+    </section>
+    <section id="colours"></section>
+    <script>
+      // Each colour is read from the theme, so that this can't show others than it has.
+      const root = document.documentElement
+      for (const name of ['Classic', 'Mako', 'Crimson', 'Amethyst', 'Midnight', 'Gold']) {
+        root.dataset.window = name.toLowerCase()
+        const look = getComputedStyle(root)
+        const box = document.createElement('div')
+        box.className = 'window'
+        box.textContent = name
+        box.style.background = look.getPropertyValue('--window')
+        document.querySelector('#colours').append(box)
+      }
+      delete root.dataset.window
+    </script>
+  </body>
+</html>
